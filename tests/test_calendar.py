@@ -4,7 +4,7 @@ from pathlib import Path
 
 import tempfile
 
-from calendar_data import is_released, load_entries, render_card, render_day, truncate_title
+from calendar_data import is_released, load_entries, render_card, render_day, render_list, truncate_title
 
 
 class PublicationTests(unittest.TestCase):
@@ -117,6 +117,30 @@ class PublicationTests(unittest.TestCase):
             path.write_text(header + row * 3, encoding="utf-8")
             with self.assertRaises(ValueError):
                 load_entries(path, 2026)
+
+    def test_list_view_has_one_row_per_day_and_both_stories_of_double_day(self):
+        now = datetime(2026, 12, 5, 10, tzinfo=timezone.utc)
+        second = dict(self.entry, name="Other", url="https://example.com/second")
+        html = render_list(2026, {5: [self.entry, second]}, now)
+        self.assertEqual(html.count('class="day-row '), 25)
+        self.assertEqual(html.count('class="row-item"'), 2)
+        self.assertIn("2 stories", html)
+        self.assertIn("https://example.com/second", html)
+
+    def test_list_view_respects_release_time_and_surprise_mode(self):
+        now = datetime(2026, 12, 5, 9, 59, tzinfo=timezone.utc)
+        html = render_list(2026, {5: [self.entry]}, now, surprise_mode=True)
+        self.assertNotIn("example.com", html)
+        self.assertNotIn(self.entry["title"], html)
+        self.assertIn("Opens 10:00 UTC", html)
+
+    def test_list_view_escapes_and_skips_blank_entries(self):
+        now = datetime(2026, 12, 5, 10, tzinfo=timezone.utc)
+        evil = dict(self.entry, name="<script>x</script>", url="javascript:alert(1)")
+        html = render_list(2026, {5: [evil, {"day": "5", "name": "", "country": "", "title": "", "url": ""}]}, now)
+        self.assertNotIn("<script>", html)
+        self.assertNotIn("javascript:", html)
+        self.assertEqual(html.count('class="row-item"'), 1)
 
 
 if __name__ == "__main__":
