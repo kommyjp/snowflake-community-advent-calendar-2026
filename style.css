@@ -97,3 +97,25 @@
     .slot h3 { font-size: 17px; }
     .slot .country { font-size: 19px; }
 }
+
+/* List view: one row per day, stacked vertically */
+.day-rows { display: flex; flex-direction: column; gap: 10px; margin: 10px 0 30px; }
+.day-row { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 18px; padding: 14px 18px; border: 1px solid #cddfe9; border-left: 4px solid #87bfd9; border-radius: 10px; background: linear-gradient(155deg, #fff 60%, #edf6fb); color: #173f55; overflow-wrap: anywhere; }
+.day-row.published { border-left-color: #237b94; }
+.day-row.available { border: 1px dashed #99b8ca; border-left: 4px solid #c2d7e3; background: #eaf2f8; }
+.row-day { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.row-num { font: 34px/1 Georgia, serif; color: #496f84; }
+.row-month { font-size: 11px; letter-spacing: 2px; color: #526f82; text-transform: uppercase; }
+.row-count { font-size: 10px; border-radius: 20px; background: #f7ead3; color: #7a5420; padding: 3px 7px; white-space: nowrap; }
+.row-note, .row-empty { font-size: 11px; color: #526b7b; }
+.day-row > .row-empty { align-self: center; font-size: 13px; }
+.row-stories { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px 22px; align-content: start; }
+.row-place { font-size: 15px; font-weight: 700; color: #12628c; line-height: 1.25; }
+.row-region { display: block; font-size: 11px; font-weight: 500; color: #526e80; }
+.row-title { font: 500 15px/1.35 Georgia, serif; color: #193c51; margin-top: 3px; }
+.row-title a { color: inherit; text-decoration: none; }
+.row-title a:hover { color: #12628c; text-decoration: underline; text-underline-offset: 3px; }
+.row-title a:focus-visible { outline: 2px solid #12628c; outline-offset: 3px; }
+.row-author { font-size: 12px; color: #3a5a6e; margin-top: 3px; }
+.row-surprise { color: #568caa; margin-right: 5px; }
+@media(max-width:600px) { .day-row { grid-template-columns: 1fr; gap: 8px; } .row-day { flex-direction: row; align-items: baseline; flex-wrap: wrap; gap: 8px; } }

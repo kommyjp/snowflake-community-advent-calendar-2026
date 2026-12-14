@@ -121,3 +121,43 @@ def render_day(day, entries, now, year, surprise_mode=False):
     if len(entries) > 1:
         return render_double_card(day, entries, now, year, surprise_mode)
     return render_card(day, entries[0] if entries else None, now, year, surprise_mode)
+
+
+def story_items(day, day_entries, now, year, surprise_mode=False):
+    """Compact <li> per story of a day, and whether one of them is published."""
+    released = is_released(day, year, now)
+    items, published = [], False
+    for entry in day_entries:
+        if not (entry.get("name") or entry.get("country") or entry.get("community")):
+            continue
+        url = safe_url(entry.get("url", "")) if released else ""
+        published = published or bool(url)
+        place = escape(entry.get("community") or entry.get("country") or "Global community")
+        region = escape(entry.get("country") or "") if entry.get("community") else ""
+        region_html = f'<span class="row-region">{region}</span>' if region else ""
+        if surprise_mode and not released:
+            title = '<span class="row-surprise" aria-hidden="true">✧</span>A little surprise awaits'
+        else:
+            title = escape(entry.get("title") or "A community story is on its way")
+            if url:
+                title = f'<a href="{escape(url, quote=True)}" target="_blank" rel="noopener noreferrer">{title}</a>'
+        author = escape(entry.get("name", ""))
+        items.append(f'<li class="row-item"><div class="row-place">{place}{region_html}</div><div class="row-title">{title}</div><div class="row-author">{author}</div></li>')
+    return items, published
+
+
+def render_list(year, entries, now, surprise_mode=False):
+    """One row per day, stacked vertically; the stories of a day sit side by side in the row."""
+    rows = []
+    for day in range(1, 26):
+        released = is_released(day, year, now)
+        items, published = story_items(day, entries.get(day, []), now, year, surprise_mode)
+        state = "published" if published else "reserved" if items else "available"
+        if items:
+            body = f'<ul class="row-stories">{"".join(items)}</ul>'
+        else:
+            body = f'<div class="row-empty">{"Stay tuned" if released else "Opens 10:00 UTC"}</div>'
+        note = "" if released or not items else '<div class="row-note">Opens 10:00 UTC</div>'
+        count = f'<span class="row-count">{len(items)} stories</span>' if len(items) > 1 else ""
+        rows.append(f'<div class="day-row {state}"><div class="row-day"><span class="row-num">{day}</span><span class="row-month">Dec</span>{count}{note}</div>{body}</div>')
+    return f'<section class="day-rows" aria-label="December {year} stories by day">{"".join(rows)}</section>'

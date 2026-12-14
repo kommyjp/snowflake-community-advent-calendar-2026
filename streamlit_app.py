@@ -4,7 +4,7 @@ import tomllib
 
 import streamlit as st
 
-from calendar_data import is_released, load_entries, render_day, safe_url
+from calendar_data import is_released, load_entries, render_day, render_list, safe_url
 from images import image_css
 
 ROOT = Path(__file__).parent
@@ -31,7 +31,12 @@ def render_calendar(now):
     st.html(f'''<section class="calendar-heading"><div><div class="eyebrow">AROUND THE WORLD, ONE COMMUNITY AT A TIME</div><h2>December {YEAR}</h2></div><div class="calendar-summary">{published} stories unwrapped</div></section>''')
     st.caption("December 1–25 · Links open at 10:00 UTC on their scheduled day. Refresh to see newly opened stories.")
     st.html('<div class="ornament-divider" role="presentation"></div>')
-    st.html('<section class="advent-grid" aria-label="December advent calendar">' + "".join(render_day(day, entries.get(day), now, YEAR, settings.get("surprise_mode", False)) for day in range(1, 26)) + '</section>')
+    surprise = settings.get("surprise_mode", False)
+    view = st.segmented_control("View", ["Cards", "List"], default="Cards", key="view", label_visibility="collapsed") or "Cards"
+    if view == "List":
+        st.html(render_list(YEAR, entries, now, surprise))
+        return
+    st.html('<section class="advent-grid" aria-label="December advent calendar">' + "".join(render_day(day, entries.get(day), now, YEAR, surprise) for day in range(1, 26)) + '</section>')
 
 
 st.html('<footer class="calendar-footer"><div class="footer-ornament" role="presentation"></div>Made by the community, for the community. <span>Happy sharing & happy holidays. ✧</span><br><small>An independent community initiative. Not an official Snowflake event.</small></footer>')
