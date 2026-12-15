@@ -159,5 +159,6 @@ def render_list(year, entries, now, surprise_mode=False):
             body = f'<div class="row-empty">{"Stay tuned" if released else "Opens 10:00 UTC"}</div>'
         note = "" if released or not items else '<div class="row-note">Opens 10:00 UTC</div>'
         count = f'<span class="row-count">{len(items)} stories</span>' if len(items) > 1 else ""
-        rows.append(f'<div class="day-row {state}"><div class="row-day"><span class="row-num">{day}</span><span class="row-month">Dec</span>{count}{note}</div>{body}</div>')
+        art = f"icon-{(day - 1) % 5 + 1}" if published else "mystery"  # same present / unwrapped icons as the cards
+        rows.append(f'<div class="day-row {state}"><div class="row-day"><span class="row-num">{day}</span><span class="row-month">Dec</span>{count}{note}<span class="row-art art-{art}" aria-hidden="true"></span></div>{body}</div>')
     return f'<section class="day-rows" aria-label="December {year} stories by day">{"".join(rows)}</section>'
