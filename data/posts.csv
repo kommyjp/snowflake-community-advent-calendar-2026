@@ -1,26 +1,27 @@
 day,name,country,community,title,url,format
-1,,,,,,
-2,,,,,,
-3,,,,,,
-4,,,,,,
-5,,,,,,
-6,,,,,,
-7,,,,,,
-8,,,,,,
-9,,,,,,
-10,,,,,,
-11,,,,,,
-12,,,,,,
-13,,,,,,
-14,,,,,,
-15,,,,,,
-16,,,,,,
-17,,,,,,
-18,,,,,,
-19,,,,,,
-20,,,,,,
-21,,,,,,
-22,,,,,,
-23,,,,,,
-24,,,,,,
-25,,,,,,
+1,Kohei Komiyama,Japan,SnowVillage,Welcome to the Snowflake Community Global Advent Calendar 2026!,https://medium.com/@komiyamaremix/efe0fff19040,blog
+2,Augusto Rosa,Canada,Toronto,November Unofficial Release Notes,https://medium.com/@augustokrosa/nov-a5acf2d8af99,blog
+3,Kosuke Kida,Japan,SnowVillage,Live vs. Evergreen: How SnowVillage Maximizes Community Value in the Age of AI,https://medium.com/@kida_15607/live-vs-evergreen-community-value-in-the-age-of-ai-9e25efd678a3,blog
+4,Daan Bakboord,The Netherlands,Amsterdam,The Dutch Snowflake User Group in 2026,https://www.daanalytics.nl/dutch-snowflake-user-group-2026/,blog
+5,Pascal Pfäffle,Germany,Frankfurt,Meet the Snowflake User Group Frankfurt,https://medium.com/@pascalpfffle/419a56e95189,blog
+6,Toru Hiyama,Japan,SnowVillage,How Ten SnowVillage Members Wrote a Book About Snowflake,https://medium.com/@toru.hiyama/how-ten-snowvillage-members-wrote-a-book-about-snowflake-c573cdfdac8e,blog
+7,Augusto Rosa,Canada,Toronto,DCM Projects and dbt in the Same Account: What Worked and What We Learned,https://medium.com/archetype-consulting/dcm-projects-and-dbt-in-the-same-account-what-worked-and-what-we-learned-cf1ee7978573,blog
+8,Divyansh Saxena,India,Jaipur,coco-groove: Composing Strudel Live-Coding Music with a CoCo Plugin,https://lnkd.in/p/gHFYws2e,blog
+9,Riya Khandelwal,India,Delhi,"Cortex Code v2.0.0: Point at the Bug, Let the Agent Fix It",https://medium.com/@riyukhandelwal/cortex-code-v2-0-0-point-at-the-bug-let-the-agent-fix-it-fcf932f48b93,blog
+10,Sofia Pierini,Germany,Berlin User Group,"Ho Ho Ho, Berlin! A Snowflake Christmas Meetup 🎄❄️",https://lnkd.in/p/dnnmJH6A,blog
+11,Miho Kajiya,Japan,SnowVillage,SnowVillage WEST × SnowVillage Women’s Meetup Collaboration ~ From Osaka with Love,https://lnkd.in/p/g2XFwCuC,blog
+12,Anastasiia Stefanska,Global,Women on Snowflake,Cortex Agent in Production - Best Practices from the field,https://resheras.github.io/WoS/Cortex%20Agents%20in%20Production/,blog
+13,Riya Khandelwal,India,Delhi,I Cut My Snowflake AI Bill by 76% by Moving One Line,https://medium.com/@riyukhandelwal/i-cut-my-snowflake-ai-bill-by-76-by-moving-one-line-4c87d222cd91,blog
+14,Kazuhiro Mitsuhashi,Japan,SnowVillage,"Implementing Data Contracts with ODCS and dbt: Write the Contract, Generate the dbt Models",https://dev.to/kaz3284/implementing-data-contracts-with-odcs-and-dbt-write-the-contract-generate-the-dbt-models-kh0,blog
+15,Tobias Krüger,Germany,Hamburg,The current landscape of SnowPro Certifications,https://medium.com/@tobias.krueger_32683/the-current-landscape-of-snowpro-certifications-my-path-in-it-and-how-i-would-approach-them-d8e065098038,blog
+16,Madhivanan Anbalagan,Canada,Calgary,,,
+17,Serge Gershkovich,Spain,Mallorca,,,
+17,Vikneshwara R B,India,Coimbatore,"Query Databricks Lakeflow Pipeline Tables from Snowflake, Without Copying Data",https://medium.com/snowflake/query-databricks-lakeflow-pipeline-tables-from-snowflake-without-copying-data-dde301ede202,blog
+18,Sofia Pierini,Germany,Berlin User Group,,,
+19,Jan Laznicka & Jan Difko,Czech Republic,Prague,,,
+20,Yuya Matsubara,Japan,SnowVillage,,,
+21,Augusto Rosa,Canada,Toronto,,,
+22,Abhishek Mittal,UAE,Dubai,,,
+23,Joyce Avila,Texas USA / AMER,Dallas - Ft Worth (DFW),,,
+24,Minal Satpute,India,Pune,,,
+25,Satish Tirumalasetti,India,Hyderabad,,,
